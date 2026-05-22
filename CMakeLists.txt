@@ -48,10 +48,14 @@ find_package(CUDAToolkit REQUIRED)
 find_package(Threads REQUIRED)
 
 # Find RMM from libcudf installation
-find_package(rmm REQUIRED CONFIG)
+if (NOT TARGET rmm::rmm)
+  find_package(rmm REQUIRED CONFIG)
+endif()
 
 # Find cudf for data representation support
-find_package(cudf REQUIRED CONFIG)
+if (NOT TARGET cudf::cudf)
+  find_package(cudf REQUIRED CONFIG)
+endif()
 
 # Find numa (provided by numactl-devel or libnuma-dev depending on the package
 # manager)
